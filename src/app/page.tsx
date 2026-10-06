@@ -11,7 +11,7 @@ import CTA from "@/components/CTA";
 import FAQ from "@/components/FAQ";
 import FAQSchema from "@/components/FAQSchema";
 import HomeGuides from "@/components/HomeGuides";
-import { getAllFiles } from "@/lib/files";
+import { getAllFiles, getLatestFiles } from "@/lib/files";
 import Link from "next/link";
 
 // ✅ کوییز با Lazy Load (برای سرعت)
@@ -132,7 +132,7 @@ const categories = [
 
 export default async function Home() {
   const allFiles = await getAllFiles();
-  const latestFiles = [...allFiles].reverse().slice(0, 4);
+const latestFiles = await getLatestFiles(8);
 
   return (
     <>

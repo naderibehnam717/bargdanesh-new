@@ -545,6 +545,20 @@ export async function getAllFiles(): Promise<FileItem[]> {
   return Array.from(map.values());
 }
 
+// ─── جدید: آخرین فایل‌های اضافه‌شده (فقط از ادمین) ───
+export async function getLatestFiles(limit: number = 4): Promise<FileItem[]> {
+  try {
+    const rows = await prisma.file.findMany({
+      orderBy: { createdAt: "desc" },
+      take: limit,
+    });
+    return rows.map(adminFileToFileItem);
+  } catch (error) {
+    console.error("Error fetching latest files:", error);
+    return [];
+  }
+}
+
 // ─── توابع کمکی (async) ───
 
 export async function getFileBySlug(slug: string): Promise<FileItem | undefined> {

@@ -264,6 +264,76 @@ export default function AdminFilesPage() {
               {showForm ? "✕ بستن فرم" : "➕ افزودن فایل جدید"}
             </button>
           </div>
+          {/* ─── لینک به صفحات جدا ─── */}
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: "10px",
+    marginBottom: "24px",
+  }}
+>
+  <Link
+    href="/admin/files/university"
+    style={{
+      padding: "14px",
+      background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+      color: "#fff",
+      borderRadius: "12px",
+      textDecoration: "none",
+      textAlign: "center",
+      fontWeight: 700,
+      fontSize: "14px",
+    }}
+  >
+    🎓 دانشگاهی
+  </Link>
+  <Link
+    href="/admin/files/school"
+    style={{
+      padding: "14px",
+      background: "linear-gradient(135deg, #10b981, #059669)",
+      color: "#fff",
+      borderRadius: "12px",
+      textDecoration: "none",
+      textAlign: "center",
+      fontWeight: 700,
+      fontSize: "14px",
+    }}
+  >
+    🏫 مدرسه‌ای
+  </Link>
+  <Link
+    href="/admin/files/books"
+    style={{
+      padding: "14px",
+      background: "linear-gradient(135deg, #8b5cf6, #6d28d9)",
+      color: "#fff",
+      borderRadius: "12px",
+      textDecoration: "none",
+      textAlign: "center",
+      fontWeight: 700,
+      fontSize: "14px",
+    }}
+  >
+    📖 غیر درسی
+  </Link>
+  <Link
+    href="/admin/files/employment"
+    style={{
+      padding: "14px",
+      background: "linear-gradient(135deg, #e11d48, #be123c)",
+      color: "#fff",
+      borderRadius: "12px",
+      textDecoration: "none",
+      textAlign: "center",
+      fontWeight: 700,
+      fontSize: "14px",
+    }}
+  >
+    💼 استخدامی
+  </Link>
+</div>
 
           {showForm && (
             <form
