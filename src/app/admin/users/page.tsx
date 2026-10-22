@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-
+import SendEmailButton from "@/components/SendEmailButton";
 interface User {
   id: string;
   name: string | null;
@@ -443,6 +443,14 @@ export default function AdminUsersPage() {
                             🗑️ حذف
                           </button>
                         )}
+                        {/* ایمیل */}
+{!isCurrentUser && (
+  <SendEmailButton
+    userId={user.id}
+    userEmail={user.email}
+    userName={user.name}
+  />
+)}
                       </div>
                     </div>
                   </div>
