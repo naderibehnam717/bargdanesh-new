@@ -18,6 +18,8 @@ export interface FileItem {
   answerUrl?: string;
   downloadUrl?: string;
   downloadName?: string;
+  customAbout?: string;
+  customWhy?: string;
   color: FileColor;
 }
 
@@ -498,6 +500,8 @@ interface AdminFileRow {
   answerUrl: string | null;
   downloadUrl: string | null;
   downloadName: string | null;
+  customAbout: string | null;
+  customWhy: string | null;
   color: string;
 }
 
@@ -516,6 +520,8 @@ function adminFileToFileItem(row: AdminFileRow): FileItem {
     answerUrl: row.answerUrl || undefined,
     downloadUrl: row.downloadUrl || undefined,
     downloadName: row.downloadName || undefined,
+    customAbout: row.customAbout || undefined,
+    customWhy: row.customWhy || undefined,
     color: (row.color as FileColor) || "blue",
   };
 }

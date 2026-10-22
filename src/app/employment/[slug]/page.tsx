@@ -7,7 +7,7 @@ import ProtectedDownloadButtons from "@/components/ProtectedDownloadButtons";
 import Breadcrumb from "@/components/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import CommentSection from "@/components/CommentSection";
-import PdfSection from "@/components/PdfSection";
+import ProtectedPdfSection from "@/components/ProtectedPdfSection";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -263,11 +263,11 @@ export default async function EmploymentDetailPage({ params }: PageProps) {
     >
       📄 مشاهده {file.answerUrl ? "سوال و پاسخ" : "فایل"}
     </h2>
-    <PdfSection
-      questionUrl={file.viewUrl}
-      answerUrl={file.answerUrl}
-      fileTitle={file.title}
-    />
+    <ProtectedPdfSection
+  questionUrl={file.viewUrl}
+  answerUrl={file.answerUrl}
+  fileTitle={file.title}
+/>
   </div>
 )}
 

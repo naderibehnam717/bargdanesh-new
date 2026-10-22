@@ -97,6 +97,8 @@ model File {
   answerUrl    String?
   downloadUrl  String?
   downloadName String?
+  customAbout String? @db.Text
+  customWhy String? @db.Text
   color        String   @default("blue")
   order        Int      @default(0)
   createdAt    DateTime @default(now())

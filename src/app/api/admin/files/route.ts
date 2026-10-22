@@ -68,23 +68,25 @@ export async function POST(request: Request) {
 
   try {
     const newFile = await prisma.file.create({
-      data: {
-        slug,
-        title: body.title,
-        desc: body.desc,
-        category: body.category,
-        type: body.type || "جزوه",
-        level: body.level || "دانشگاهی",
-        grade: body.grade || null,
-        field: body.field || null,
-        author: body.author || null,
-        viewUrl: body.viewUrl || null,
-        answerUrl: body.answerUrl || null,
-        downloadUrl: body.downloadUrl || null,
-        downloadName: body.downloadName || null,
-        color: body.color || "blue",
-      },
-    });
+  data: {
+    slug,
+    title: body.title,
+    desc: body.desc,
+    category: body.category,
+    type: body.type || "جزوه",
+    level: body.level || "دانشگاهی",
+    grade: body.grade || null,
+    field: body.field || null,
+    author: body.author || null,
+    viewUrl: body.viewUrl || null,
+    answerUrl: body.answerUrl || null,
+    downloadUrl: body.downloadUrl || null,
+    downloadName: body.downloadName || null,
+    customAbout: body.customAbout || null,
+    customWhy: body.customWhy || null,
+    color: body.color || "blue",
+  },
+});
 
     await logActivity({
       adminId,
@@ -131,31 +133,37 @@ export async function PUT(request: Request) {
     }
 
     const updatedFile = await prisma.file.update({
-      where: { id },
-      data: {
-        title: data.title ?? oldFile.title,
-        desc: data.desc ?? oldFile.desc,
-        category: data.category ?? oldFile.category,
-        type: data.type ?? oldFile.type,
-        level: data.level ?? oldFile.level,
-        grade: data.grade !== undefined ? data.grade || null : oldFile.grade,
-        field: data.field !== undefined ? data.field || null : oldFile.field,
-        author: data.author !== undefined ? data.author || null : oldFile.author,
-        viewUrl:
-          data.viewUrl !== undefined ? data.viewUrl || null : oldFile.viewUrl,
-        answerUrl:
-  data.answerUrl !== undefined ? data.answerUrl || null : oldFile.answerUrl,
-        downloadUrl:
-          data.downloadUrl !== undefined
-            ? data.downloadUrl || null
-            : oldFile.downloadUrl,
-        downloadName:
-          data.downloadName !== undefined
-            ? data.downloadName || null
-            : oldFile.downloadName,
-        color: data.color ?? oldFile.color,
-      },
-    });
+  where: { id },
+  data: {
+    title: data.title ?? oldFile.title,
+    desc: data.desc ?? oldFile.desc,
+    category: data.category ?? oldFile.category,
+    type: data.type ?? oldFile.type,
+    level: data.level ?? oldFile.level,
+    grade: data.grade !== undefined ? data.grade || null : oldFile.grade,
+    field: data.field !== undefined ? data.field || null : oldFile.field,
+    author: data.author !== undefined ? data.author || null : oldFile.author,
+    viewUrl:
+      data.viewUrl !== undefined ? data.viewUrl || null : oldFile.viewUrl,
+    answerUrl:
+      data.answerUrl !== undefined ? data.answerUrl || null : oldFile.answerUrl,
+    downloadUrl:
+      data.downloadUrl !== undefined
+        ? data.downloadUrl || null
+        : oldFile.downloadUrl,
+    downloadName:
+      data.downloadName !== undefined
+        ? data.downloadName || null
+        : oldFile.downloadName,
+    customAbout:
+      data.customAbout !== undefined
+        ? data.customAbout || null
+        : oldFile.customAbout,
+    customWhy:
+      data.customWhy !== undefined ? data.customWhy || null : oldFile.customWhy,
+    color: data.color ?? oldFile.color,
+  },
+});
 
     await logActivity({
       adminId,

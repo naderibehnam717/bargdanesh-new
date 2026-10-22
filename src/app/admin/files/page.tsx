@@ -20,6 +20,8 @@ interface FileData {
   answerUrl?: string | null;
   downloadUrl?: string | null;
   downloadName?: string | null;
+  customAbout?: string | null;
+  customWhy?: string | null;
   color?: string | null;
   createdAt?: string;
 }
@@ -44,6 +46,8 @@ const emptyForm = {
   answerUrl: "",
   downloadUrl: "",
   downloadName: "",
+  customAbout: "",
+  customWhy: "",
   color: "blue",
 };
 
@@ -126,6 +130,8 @@ export default function AdminFilesPage() {
     answerUrl: file.answerUrl || "",
     downloadUrl: file.downloadUrl || "",
     downloadName: file.downloadName || "",
+    customAbout: file.customAbout || "",
+    customWhy: file.customWhy || "",
     color: file.color || "blue",
   });
   setEditingId(file.id);
@@ -605,6 +611,57 @@ export default function AdminFilesPage() {
                   style={inputStyle}
                 />
               </div>
+              {/* ─── توضیحات مخصوص فایل ─── */}
+<div
+  style={{
+    padding: "16px",
+    background: "#f0f7ff",
+    borderRadius: "12px",
+    border: "1px solid #dbeafe",
+    display: "grid",
+    gap: "12px",
+  }}
+>
+  <div
+    style={{
+      fontSize: "13px",
+      fontWeight: 700,
+      color: "#1e40af",
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+    }}
+  >
+    ✨ توضیحات مخصوص این فایل
+    <span style={{ fontSize: "11px", fontWeight: 400, color: "#64748b" }}>
+      (اختیاری — اگه پر نکنی، از توضیحات دسته استفاده می‌شه)
+    </span>
+  </div>
+
+  <div>
+    <label style={labelStyle}>📖 درباره‌ی این فایل</label>
+    <textarea
+      name="customAbout"
+      value={form.customAbout}
+      onChange={handleChange}
+      placeholder="توضیحات مخصوص این فایل (مثلاً درباره‌ی محتوا، ویژگی‌ها، ...)"
+      rows={4}
+      style={inputStyle}
+    />
+  </div>
+
+  <div>
+    <label style={labelStyle}>🌟 چرا این فایل را بخوانیم؟</label>
+    <textarea
+      name="customWhy"
+      value={form.customWhy}
+      onChange={handleChange}
+      placeholder="چرا این فایل ارزش خواندن دارد (مثلاً مزایا، کاربردها، ...)"
+      rows={4}
+      style={inputStyle}
+    />
+  </div>
+</div>
 
               <div>
                 <label style={labelStyle}>رنگ</label>

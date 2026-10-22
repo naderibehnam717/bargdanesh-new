@@ -8,7 +8,8 @@ import ProtectedDownloadButtons from "@/components/ProtectedDownloadButtons";
 import Breadcrumb from "@/components/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import CommentSection from "@/components/CommentSection";
-import PdfSection from "@/components/PdfSection";
+import ProtectedPdfSection from "@/components/ProtectedPdfSection";
+import { bookDescriptions } from "@/lib/bookDescriptions";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -90,11 +91,20 @@ export default async function BookDetailPage({ params }: PageProps) {
   const url = `https://www.bargdanesh.ir/books/${file.slug}`;
 
   // ─── محتوای داینامیک ───
-  const catContent = categoryContent[file.category] || {
-    intro:
-      "این کتاب یکی از آثار خواندنی و ارزشمند است که با قلمی روان نوشته شده و برای مطالعه‌ی آزاد مناسب می‌باشد.",
-    why: "اگر به دنبال مطالعه‌ی کتابی هستید که هم سرگرم‌کننده باشد و هم نکات ارزشمندی به شما اضافه کند، این کتاب انتخاب مناسبی است.",
-  };
+  // ─── محتوا: اول مخصوص کتاب، بعد مخصوص دسته ───
+const bookContent = bookDescriptions[file.slug];
+
+// ─── محتوا: اول مخصوص فایل، بعد مخصوص دسته ───
+const categoryDefault = categoryContent[file.category] || {
+  intro:
+    "این کتاب یکی از آثار خواندنی و ارزشمند است که با قلمی روان نوشته شده. محتوای آن به گونه‌ای است که هم برای مطالعه‌ی آزاد و هم برای گسترش دانش عمومی مناسب می‌باشد.",
+  why: "اگر به دنبال مطالعه‌ی کتابی هستید که هم سرگرم‌کننده باشد و هم نکات ارزشمندی به شما اضافه کند، این کتاب انتخاب مناسبی است.",
+};
+
+const catContent = {
+  intro: file.customAbout || categoryDefault.intro,
+  why: file.customWhy || categoryDefault.why,
+};
 
   const authorBio = file.author ? authorBios[file.author] : null;
 
@@ -239,11 +249,11 @@ export default async function BookDetailPage({ params }: PageProps) {
     >
       📖 مشاهده فایل
     </h2>
-    <PdfSection
-      questionUrl={file.viewUrl}
-      answerUrl={file.answerUrl}
-      fileTitle={file.title}
-    />
+    <ProtectedPdfSection
+  questionUrl={file.viewUrl}
+  answerUrl={file.answerUrl}
+  fileTitle={file.title}
+/>
   </div>
 )}
 
