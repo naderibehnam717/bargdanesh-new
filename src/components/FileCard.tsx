@@ -243,7 +243,7 @@ export default function FileCard({ file }: FileCardProps) {
           {file.desc}
         </p>
 
-        {/* ─── متا ─── */}
+                {/* ─── متا ─── */}
         <div
           style={{
             display: "flex",
@@ -287,6 +287,20 @@ export default function FileCard({ file }: FileCardProps) {
               ✍️ {file.author}
             </span>
           )}
+          {/* ← این بخش جدید اضافه شد */}
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "4px",
+              background: "var(--bg-alt)",
+              padding: "3px 8px",
+              borderRadius: "6px",
+              fontWeight: 600,
+            }}
+          >
+            ⬇️ {file.downloadCount || 0} دانلود
+          </span>
         </div>
 
         {/* ─── دکمه‌ها ─── */}

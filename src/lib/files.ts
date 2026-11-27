@@ -21,6 +21,7 @@ export interface FileItem {
   customAbout?: string;
   customWhy?: string;
   color: FileColor;
+  downloadCount?: number;
 }
 
 // ──────────────────────────────────────
@@ -525,6 +526,19 @@ function adminFileToFileItem(row: AdminFileRow): FileItem {
     color: (row.color as FileColor) || "blue",
   };
 }
+// ─── گرفتن تعداد دانلود همه فایل‌ها ───
+async function getDownloadCountsMap(): Promise<Map<string, number>> {
+  try {
+    const counts = await prisma.download.groupBy({
+      by: ["fileTitle"],
+      where: { type: "download" },
+      _count: { _all: true },
+    });
+    return new Map(counts.map((c) => [c.fileTitle, c._count._all]));
+  } catch {
+    return new Map();
+  }
+}
 
 // ─── همه‌ی فایل‌ها (هاردکد + ادمین) ───
 export async function getAllFiles(): Promise<FileItem[]> {
@@ -548,7 +562,14 @@ export async function getAllFiles(): Promise<FileItem[]> {
     }
   });
 
-  return Array.from(map.values());
+  // گرفتن تعداد دانلودها و اضافه کردن به هر فایل
+  const countsMap = await getDownloadCountsMap();
+  const allFiles = Array.from(map.values()).map((f) => ({
+    ...f,
+    downloadCount: countsMap.get(f.title) || 0,
+  }));
+
+  return allFiles;
 }
 
 // ─── جدید: آخرین فایل‌های اضافه‌شده (فقط از ادمین) ───
@@ -558,7 +579,12 @@ export async function getLatestFiles(limit: number = 4): Promise<FileItem[]> {
       orderBy: { createdAt: "desc" },
       take: limit,
     });
-    return rows.map(adminFileToFileItem);
+    
+    const countsMap = await getDownloadCountsMap();
+    return rows.map((row) => ({
+      ...adminFileToFileItem(row),
+      downloadCount: countsMap.get(row.title) || 0,
+    }));
   } catch (error) {
     console.error("Error fetching latest files:", error);
     return [];
@@ -590,4 +616,34 @@ export async function getAllCategories(): Promise<string[]> {
 export async function getAllSlugs(): Promise<string[]> {
   const all = await getAllFiles();
   return all.map((f) => f.slug);
+}
+// ─── فایل‌های پرطرفدار (بیشترین دانلود) ───
+export async function getTopDownloadedFiles(limit: number = 6): Promise<FileItem[]> {
+  try {
+    // ۱. گرفتن فایل‌هایی که بیشترین دانلود رو دارن
+    const topDownloads = await prisma.download.groupBy({
+      by: ["fileTitle"],
+      where: { type: "download" },
+      _count: { _all: true },
+      orderBy: { _count: { fileTitle: "desc" } },
+      take: limit,
+    });
+
+    // ۲. گرفتن اطلاعات کامل همه فایل‌ها
+    const allFiles = await getAllFiles();
+
+    // ۳. تطبیق دادن عنوان‌ها با فایل‌های کامل
+    const result: FileItem[] = [];
+    for (const item of topDownloads) {
+      const found = allFiles.find((f) => f.title === item.fileTitle);
+      if (found) {
+        result.push({ ...found, downloadCount: item._count._all });
+      }
+    }
+
+    return result;
+  } catch (error) {
+    console.error("Error fetching top downloads:", error);
+    return [];
+  }
 }

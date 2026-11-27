@@ -13,6 +13,7 @@ import FAQSchema from "@/components/FAQSchema";
 import HomeGuides from "@/components/HomeGuides";
 import { getAllFiles, getLatestFiles } from "@/lib/files";
 import Link from "next/link";
+import { getTopDownloadedFiles } from "@/lib/files";
 
 // ✅ کوییز با Lazy Load (برای سرعت)
 const DailyQuiz = dynamic(() => import("@/components/DailyQuiz"), {
@@ -133,7 +134,7 @@ const categories = [
 export default async function Home() {
   const allFiles = await getAllFiles();
 const latestFiles = await getLatestFiles(8);
-
+const topFiles = await getTopDownloadedFiles(6);
   return (
     <>
       {/* 1. Hero */}
@@ -248,7 +249,37 @@ const latestFiles = await getLatestFiles(8);
           </div>
         </div>
       </section>
+      {/* ─── 4.6 پرطرفدارترین فایل‌ها ─── */}
+      {topFiles.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div
+              className="section__header"
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "12px",
+              }}
+            >
+              <div>
+                <h2 className="section__title">🔥 پرطرفدارترین فایل‌ها</h2>
+                <p className="section__subtitle">بیشترین دانلودهای کاربران</p>
+              </div>
+              <Link href="/university" className="btn btn--outline btn--sm">
+                مشاهده همه →
+              </Link>
+            </div>
 
+            <div className="cards-grid">
+              {topFiles.map((file, i) => (
+                <FileCard key={i} file={file} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {/* 4.5 نقل قول‌ها — تمام عرض، وسط صفحه */}
       <section className="section" style={{ background: "#f8f9fa" }}>
         <div className="container">

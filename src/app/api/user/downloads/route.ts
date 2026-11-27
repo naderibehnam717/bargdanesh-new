@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json();
-  const { fileTitle } = body;
+  const { fileTitle, type = "download" } = body;
 
   if (!fileTitle) {
     return NextResponse.json({ error: "عنوان فایل لازم است" }, { status: 400 });
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   }
 
   const download = await prisma.download.create({
-    data: { userId: user.id, fileTitle },
+    data: { userId: user.id, fileTitle, type },
   });
 
   return NextResponse.json(download, { status: 201 });
